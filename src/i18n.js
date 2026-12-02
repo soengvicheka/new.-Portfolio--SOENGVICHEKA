@@ -9,6 +9,7 @@ export const translations = {
     nav: {
       home: 'Home',
       about: 'About',
+      experience: 'Experience',
       skills: 'Skills',
       education: 'Education',
       projects: 'Projects',
@@ -28,7 +29,7 @@ export const translations = {
       roles: ['Frontend Developer', 'UI/UX Designer', 'Graphic Designer'],
       tagline:
         'I build fast, accessible and beautiful web experiences — from pixel-perfect interfaces to scalable APIs.',
-      viewWork: 'View My Work',
+      viewWork: 'View My Projects',
       letsTalk: "Let's Talk",
       downloadCv: 'Download CV',
       findMeOn: 'Find me on',
@@ -83,6 +84,54 @@ export const translations = {
       resetCv: 'Reset to default CV',
       resetCvTitle: 'Reset to the default CV',
     },
+    experience: {
+      eyebrow: 'Experience',
+      title: { before: 'Work & ', highlight: 'learning experience' },
+      description: 'My internship, web development studies, and hands-on projects.',
+      educationLabel: 'Education',
+      learningTitle: 'Learning journey',
+      workLabel: 'Work Experience',
+      positionLabel: 'Position',
+      durationLabel: 'Duration',
+      locationLabel: 'Location',
+      completed: 'COMPLETED',
+      aboutInternshipTitle: 'About My Internship',
+      internshipOverview:
+        'During my internship at Open Development Cambodia (ODC), I gained valuable practical experience in a professional working environment. I had the opportunity to explore new technologies, strengthen my technical skills, and apply my knowledge to real-world tasks. I also participated in organizational events and training sessions, collaborated with the IT team, and learned from experienced colleagues throughout my internship.',
+      timelineTitle: 'Internship Timeline',
+      timeline: [
+        {
+          period: 'September 2026',
+          title: 'Internship Begins',
+          description:
+            "Joined ODC as an IT Intern and started learning about the organization's working environment and IT activities.",
+        },
+        {
+          period: 'September – October 2026',
+          title: 'Learning & Exploration',
+          description:
+            'Explored WordPress and Docker while developing technical knowledge and participating in organizational activities.',
+        },
+        {
+          period: 'October – November 2026',
+          title: 'Practical Experience',
+          description:
+            'Participated in training sessions, collaborated with the IT team, and gained practical experience through assigned tasks.',
+        },
+        {
+          period: 'December 2026',
+          title: 'Internship Completion',
+          description:
+            'Completed the internship and reflected on the knowledge, technical skills, and professional experience gained.',
+        },
+      ],
+      technologiesLabel: 'Technologies & Tools',
+      projectLabel: 'Project experience',
+      projectTitle: 'Building by doing',
+      projectDescription:
+        'From student-focused tools to an education system and an online store, these projects put my development skills into practice.',
+      viewProjects: 'Explore all projects',
+    },
     cvErrors: {
       type: 'Please choose a PDF file for your CV.',
       size: 'That file is too large — keep your CV under 3 MB.',
@@ -122,13 +171,19 @@ export const translations = {
     skills: {
       eyebrow: 'My Skills',
       title: { before: 'Skills & ', highlight: 'expertise' },
-      description: 'The technologies I master and the strengths I bring to every project.',
+      description: 'Technologies and tools I have used across development, databases, design, and productivity.',
       hardTitle: 'Hard Skills',
       hardSubtitle: 'Technical tools & technologies',
       softTitle: 'Soft Skills',
       softSubtitle: 'How I work with teams and clients',
-      learning: 'Always learning — currently exploring',
-      and: 'and',
+      categories: {
+        development: 'Development',
+        database: 'Database',
+        tools: 'Tools & Technologies',
+        cms: 'CMS & Platforms',
+        design: 'Design',
+        productivity: 'Productivity',
+      },
     },
     projects: {
       eyebrow: 'Portfolio',
@@ -145,6 +200,10 @@ export const translations = {
         'Personal Project': 'Personal Project',
         'School Project': 'School Project',
       },
+      details: 'View details',
+      overview: 'Project overview',
+      technologies: 'Technologies',
+      closeDetails: 'Close project details',
       titles: [
         'Student News (Blog Website)',
         'Weather App System',
@@ -183,36 +242,6 @@ export const translations = {
       description:
         "Have a project in mind or just want to say hi? My inbox is always open — I'll get back to you within 24 hours.",
       orSocial: 'Or find me on social media',
-      name: 'Name',
-      email: 'Email',
-      subject: 'Subject',
-      message: 'Message',
-      namePlaceholder: 'Your name',
-      emailPlaceholder: 'you@example.com',
-      subjectPlaceholder: "What's this about?",
-      messagePlaceholder: 'Tell me about your project...',
-      send: 'Send Message',
-      sending: 'Sending...',
-      success: "Message sent successfully! I'll get back to you soon.",
-      error: 'There was an error sending your message. Please try again.',
-      replyNote: "Messages are delivered straight to my Telegram — I'll reply within 24 hours.",
-      validation: {
-        name: 'Please enter your name.',
-        email: 'Please enter your email.',
-        emailValid: 'Please enter a valid email address.',
-        subject: 'Please add a subject.',
-        message: 'Please write a message.',
-        messageShort: 'Message should be at least 10 characters.',
-      },
-      telegramWarning:
-        'Telegram warning: your chat ID appears to be the bot ID. A bot cannot send messages to itself. Use a personal chat ID or a group ID where the bot is already started.',
-      telegramNotConfigured:
-        'The contact form is not set up on this deployment yet. Add TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in Vercel → Settings → Environment Variables, then redeploy, or use the email button below.',
-      telegramInvalidToken:
-        'Telegram rejected the bot token. Check the TELEGRAM_BOT_TOKEN value in your Vercel environment variables.',
-      telegramSelfSend:
-        'Telegram bot cannot send to itself. Use your personal chat ID or a group ID where the bot is a member — not the bot ID.',
-      sendByEmail: 'Send via email instead',
     },
     footer: {
       tagline:
@@ -233,6 +262,7 @@ export const translations = {
     nav: {
       home: 'ទំព័រដើម',
       about: 'អំពីខ្ញុំ',
+      experience: 'បទពិសោធន៍',
       skills: 'ជំនាញ',
       education: 'ការអប់រំ',
       projects: 'គម្រោង',
@@ -307,6 +337,54 @@ export const translations = {
       resetCv: 'កំណត់ត្រឡប់ទៅ CV ដើមវិញ',
       resetCvTitle: 'កំណត់ត្រឡប់ទៅកាន់ CV ដើមវិញ',
     },
+    experience: {
+      eyebrow: 'បទពិសោធន៍',
+      title: { before: 'ការងារ និង ', highlight: 'បទពិសោធន៍សិក្សា' },
+      description: 'បទពិសោធន៍ការងារហាត់ការ ការសិក្សាអភិវឌ្ឍន៍វេប និងគម្រោងអនុវត្តជាក់ស្តែងរបស់ខ្ញុំ។',
+      educationLabel: 'ការអប់រំ',
+      learningTitle: 'ដំណើរនៃការសិក្សា',
+      workLabel: 'បទពិសោធន៍ការងារ',
+      positionLabel: 'មុខតំណែង',
+      durationLabel: 'រយៈពេល',
+      locationLabel: 'ទីតាំង',
+      completed: 'បានបញ្ចប់',
+      aboutInternshipTitle: 'អំពីកម្មសិក្សារបស់ខ្ញុំ',
+      internshipOverview:
+        'ក្នុងអំឡុងពេលកម្មសិក្សានៅ Open Development Cambodia (ODC) ខ្ញុំទទួលបានបទពិសោធន៍អនុវត្តដ៏មានតម្លៃនៅក្នុងបរិយាកាសការងារវិជ្ជាជីវៈ។ ខ្ញុំមានឱកាសស្វែងយល់ពីបច្ចេកវិទ្យាថ្មីៗ ពង្រឹងជំនាញបច្ចេកទេស និងអនុវត្តចំណេះដឹងរបស់ខ្ញុំទៅលើការងារជាក់ស្តែង។ ខ្ញុំក៏បានចូលរួមក្នុងកម្មវិធី និងវគ្គបណ្តុះបណ្តាលរបស់អង្គការ សហការជាមួយក្រុម IT និងរៀនសូត្រពីសហការីដែលមានបទពិសោធន៍ពេញមួយកម្មសិក្សារបស់ខ្ញុំ។',
+      timelineTitle: 'កាលវិភាគកម្មសិក្សា',
+      timeline: [
+        {
+          period: 'ខែកញ្ញា ឆ្នាំ 2026',
+          title: 'ចាប់ផ្តើមកម្មសិក្សា',
+          description:
+            'បានចូលធ្វើកម្មសិក្សានៅ ODC ក្នុងតួនាទីជាអ្នកហាត់ការ IT ហើយចាប់ផ្តើមសិក្សាពីបរិយាកាសការងារ និងសកម្មភាពផ្នែក IT របស់អង្គការ។',
+        },
+        {
+          period: 'ខែកញ្ញា – តុលា ឆ្នាំ 2026',
+          title: 'ការសិក្សា និងស្វែងយល់',
+          description:
+            'បានស្វែងយល់ពី WordPress និង Docker ព្រមទាំងពង្រឹងចំណេះដឹងបច្ចេកទេស និងចូលរួមក្នុងសកម្មភាពរបស់អង្គការ។',
+        },
+        {
+          period: 'ខែតុលា – វិច្ឆិកា ឆ្នាំ 2026',
+          title: 'បទពិសោធន៍អនុវត្ត',
+          description:
+            'បានចូលរួមវគ្គបណ្តុះបណ្តាល សហការជាមួយក្រុម IT និងទទួលបានបទពិសោធន៍អនុវត្តតាមរយៈភារកិច្ចដែលបានប្រគល់។',
+        },
+        {
+          period: 'ខែធ្នូ ឆ្នាំ 2026',
+          title: 'បញ្ចប់កម្មសិក្សា',
+          description:
+            'បានបញ្ចប់កម្មសិក្សា និងរំលឹកពីចំណេះដឹង ជំនាញបច្ចេកទេស និងបទពិសោធន៍វិជ្ជាជីវៈដែលទទួលបាន។',
+        },
+      ],
+      technologiesLabel: 'បច្ចេកវិទ្យា និងឧបករណ៍',
+      projectLabel: 'បទពិសោធន៍គម្រោង',
+      projectTitle: 'រៀនតាមរយៈការអនុវត្ត',
+      projectDescription:
+        'ចាប់ពីឧបករណ៍សម្រាប់សិស្ស ប្រព័ន្ធអប់រំ រហូតដល់ហាងអនឡាញ គម្រោងទាំងនេះបានជួយឱ្យខ្ញុំអនុវត្តជំនាញអភិវឌ្ឍន៍។',
+      viewProjects: 'មើលគម្រោងទាំងអស់',
+    },
     cvErrors: {
       type: 'សូមជ្រើសរើសឯកសារ PDF សម្រាប់ CV របស់អ្នក។',
       size: 'ឯកសារនេះធំពេក — សូមរក្សា CV របស់អ្នកក្រោម 3 MB។',
@@ -346,13 +424,19 @@ export const translations = {
     skills: {
       eyebrow: 'ជំនាញរបស់ខ្ញុំ',
       title: { before: 'ជំនាញ និង ', highlight: 'ឯកទេស' },
-      description: 'បច្ចេកវិទ្យាដែលខ្ញុំពូកែ និងចំណុចខ្លាំងដែលខ្ញុំនាំមកគ្រប់គម្រោង។',
+      description: 'បច្ចេកវិទ្យា និងឧបករណ៍ដែលខ្ញុំបានប្រើក្នុងការអភិវឌ្ឍន៍ មូលដ្ឋានទិន្នន័យ ការរចនា និងផលិតភាព។',
       hardTitle: 'ជំនាញបច្ចេកទេស',
       hardSubtitle: 'ឧបករណ៍ និងបច្ចេកវិទ្យា',
       softTitle: 'ជំនាញទន់',
       softSubtitle: 'របៀបដែលខ្ញុំធ្វើការជាមួយក្រុម និងអតិថិជន',
-      learning: 'តែងតែរៀន — បច្ចុប្បន្នកំពុងស្វែងយល់',
-      and: 'និង',
+      categories: {
+        development: 'ការអភិវឌ្ឍន៍',
+        database: 'មូលដ្ឋានទិន្នន័យ',
+        tools: 'ឧបករណ៍ និងបច្ចេកវិទ្យា',
+        cms: 'CMS និងវេទិកា',
+        design: 'ការរចនា',
+        productivity: 'ផលិតភាព',
+      },
     },
     projects: {
       eyebrow: 'ផលប័ត្រ',
@@ -369,6 +453,10 @@ export const translations = {
         'Personal Project': 'គម្រោងផ្ទាល់ខ្លួន',
         'School Project': 'គម្រោងសាលា',
       },
+      details: 'មើលព័ត៌មានលម្អិត',
+      overview: 'ទិដ្ឋភាពទូទៅនៃគម្រោង',
+      technologies: 'បច្ចេកវិទ្យា',
+      closeDetails: 'បិទព័ត៌មានលម្អិតគម្រោង',
       titles: [
         'កាសែតនិស្សិត (គេហទំព័រប្លុក)',
         'ប្រព័ន្ធកម្មវិធីអាកាសធាតុ',
@@ -407,36 +495,6 @@ export const translations = {
       description:
         'មានគម្រោងក្នុងចិត្ត ឬគ្រាន់តែចង់និយាយជំរាបសួរ? ប្រអប់សាររបស់ខ្ញុំតែងតែបើក — ខ្ញុំនឹងឆ្លើយតបអ្នកក្នុងរយៈពេល 24 ម៉ោង។',
       orSocial: 'ឬស្វែងរកខ្ញុំតាមបណ្តាញសង្គម',
-      name: 'ឈ្មោះ',
-      email: 'អ៊ីមែល',
-      subject: 'ប្រធានបទ',
-      message: 'សារ',
-      namePlaceholder: 'ឈ្មោះរបស់អ្នក',
-      emailPlaceholder: 'you@example.com',
-      subjectPlaceholder: 'និយាយអំពីអ្វី?',
-      messagePlaceholder: 'ប្រាប់ខ្ញុំអំពីគម្រោងរបស់អ្នក...',
-      send: 'ផ្ញើសារ',
-      sending: 'កំពុងផ្ញើ...',
-      success: 'ផ្ញើសារដោយជោគជ័យ! ខ្ញុំនឹងឆ្លើយតបអ្នកឆាប់ៗនេះ។',
-      error: 'មានកំហុសក្នុងការផ្ញើសាររបស់អ្នក។ សូមព្យាយាមម្តងទៀត។',
-      replyNote: 'សារត្រូវបានផ្ញើដោយផ្ទាល់ទៅ Telegram របស់ខ្ញុំ — ខ្ញុំនឹងឆ្លើយតបក្នុងរយៈពេល 24 ម៉ោង។',
-      validation: {
-        name: 'សូមបញ្ចូលឈ្មោះរបស់អ្នក។',
-        email: 'សូមបញ្ចូលអ៊ីមែលរបស់អ្នក។',
-        emailValid: 'សូមបញ្ចូលអាសយដ្ឋានអ៊ីមែលដែលត្រឹមត្រូវ។',
-        subject: 'សូមបន្ថែមប្រធានបទ។',
-        message: 'សូមសរសេរសារ។',
-        messageShort: 'សារគួរមានយ៉ាងហោចណាស់ 10 តួអក្សរ។',
-      },
-      telegramWarning:
-        'ការព្រមាន Telegram៖ លេខសម្គាល់ chat របស់អ្នកហាក់ដូចជាលេខ bot។ bot មិនអាចផ្ញើសារទៅកាន់ខ្លួនឯងបានទេ។ សូមប្រើលេខ chat ផ្ទាល់ខ្លួន ឬលេខក្រុមដែល bot ត្រូវបានបន្ថែម។',
-      telegramNotConfigured:
-        'ទម្រង់ទំនាក់ទំនងមិនទាន់ត្រូវបានរៀបចំនៅលើការដាក់ពង្រាយនេះទេ។ សូមបន្ថែម TELEGRAM_BOT_TOKEN និង TELEGRAM_CHAT_ID នៅក្នុង Vercel → Settings → Environment Variables រួច redeploy ឡើងវិញ ឬប្រើប៊ូតុងអ៊ីមែលខាងក្រោម។',
-      telegramInvalidToken:
-        'Telegram បានបដិសេធ bot token។ សូមពិនិត្យតម្លៃ TELEGRAM_BOT_TOKEN នៅក្នុង environment variables របស់ Vercel។',
-      telegramSelfSend:
-        'Telegram bot មិនអាចផ្ញើសារទៅកាន់ខ្លួនឯងបានទេ។ សូមប្រើលេខ chat ផ្ទាល់ខ្លួន ឬលេខក្រុមដែល bot ជាសមាជិក — មិនមែនលេខ bot ទេ។',
-      sendByEmail: 'ផ្ញើតាមអ៊ីមែលវិញ',
     },
     footer: {
       tagline:

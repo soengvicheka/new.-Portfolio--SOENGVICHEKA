@@ -5,6 +5,7 @@ import { useLanguage } from '../hooks/useLanguage'
 import Avatar from './Avatar'
 import ChangePhotoButton from './ChangePhotoButton'
 import ChangePhotoOverlay from './ChangePhotoOverlay'
+import DownloadCvButton from './DownloadCvButton'
 import Typewriter from './Typewriter'
 import { Icon } from './Icons'
 
@@ -92,14 +93,15 @@ export default function Hero() {
           >
             <a
               href="#projects"
-              className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-400 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-indigo-500/40 sm:w-auto"
+              className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-indigo-500 hover:shadow-xl hover:shadow-indigo-500/25 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-500 sm:w-auto"
             >
               {t.hero.viewWork}
               <Icon name="arrow-right" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </a>
+            <DownloadCvButton />
             <a
               href="#contact"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 px-6 py-3.5 text-sm font-semibold text-slate-700 transition-all duration-300 hover:-translate-y-0.5 hover:border-indigo-400/60 hover:text-indigo-600 sm:w-auto dark:border-white/15 dark:text-slate-200 dark:hover:border-indigo-400/50 dark:hover:text-indigo-300"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-700 transition-all duration-300 hover:-translate-y-0.5 hover:border-indigo-400/60 hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-500 sm:w-auto dark:border-white/15 dark:text-slate-200 dark:hover:border-indigo-400/50 dark:hover:text-indigo-300"
             >
               {t.hero.letsTalk}
               <Icon name="send" className="h-4 w-4" />
@@ -130,11 +132,10 @@ export default function Hero() {
               </div>
             </div>
 
-            <dl className="mt-6 grid grid-cols-3 gap-4">
+            <dl className="mt-6 grid max-w-md grid-cols-2 gap-6">
               {[
                 { value: `${profile.yearsExperience}+`, label: t.hero.yearsExp },
                 { value: `${profile.projectsCompleted}+`, label: t.hero.projectsDone },
-                { value: `${profile.happyClients}+`, label: t.hero.happyClients },
               ].map((item) => (
                 <div key={item.label}>
                   <dt className="sr-only">{item.label}</dt>

@@ -59,32 +59,39 @@ export const profile = {
 export const navLinks = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Education', href: '#education' },
+  { label: 'Experience', href: '#experience' },
   { label: 'Projects', href: '#projects' },
+  { label: 'Skills', href: '#skills' },
   { label: 'Process', href: '#process' },
   { label: 'Contact', href: '#contact' },
 ]
 
 export const socials = [
-  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/vicheka-soeng-977453399', icon: 'linkedin' },
+  { name: 'GitHub', url: 'https://github.com/vichekas', icon: 'github' },
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/soeng-vicheka/', icon: 'linkedin' },
   { name: 'Telegram', url: 'https://t.me/vichh_s', icon: 'telegram' },
 ]
 
 
 export const hardSkills = [
-  { name: 'HTML', level: 90 },
-  { name: 'CSS', level: 90 },
-  { name: 'JavaScript', level: 70},
-  { name: 'Vue.js', level: 70 },
-  { name: 'MS Office', level: 90},
-  { name: 'Figma', level: 85 },
-  { name: 'Laravel', level: 70 },
-  { name: 'GitHub', level: 80 },
-  { name: 'TypeScript', level: 70},
-  { name: 'MySQL', level: 80 },
-  { name: 'Postman', level: 78 },
-  { name: 'Photoshop (Basic)', level: 55 },
+  { name: 'HTML', category: 'development' },
+  { name: 'CSS', category: 'development' },
+  { name: 'JavaScript', category: 'development' },
+  { name: 'TypeScript', category: 'development' },
+  { name: 'Vue.js', category: 'development' },
+  { name: 'React.js', category: 'development' },
+  { name: 'PHP', category: 'development' },
+  { name: 'Laravel', category: 'development' },
+  { name: 'MySQL', category: 'database' },
+  { name: 'postgresql', category: 'database' },
+  { name: 'Git', category: 'tools' },
+  { name: 'GitHub', category: 'tools' },
+  { name: 'Postman', category: 'tools' },
+  { name: 'Docker', category: 'tools' },
+  { name: 'WordPress', category: 'cms' },
+  { name: 'Figma', category: 'design' },
+  { name: 'Photoshop (Basic)', category: 'design' },
+  { name: 'Microsoft Office', category: 'productivity' },
 ]
 
 export const softSkills = [
@@ -106,6 +113,17 @@ export const education = [
     year: '2024',
     degree: 'High School Diploma',
     school: 'Triel High School',
+  },
+]
+
+export const workExperience = [
+  {
+    company: 'Open Development Cambodia (ODC)',
+    position: 'IT Intern',
+    duration: '07 September 2026 – 04 December 2026',
+    location: '#23B, Street 606, Sangkat Boeng Kak Ti Pir, Khan Tuol Kouk',
+    status: 'COMPLETED',
+    technologies: ['WordPress', 'Docker'],
   },
 ]
 

@@ -60,6 +60,7 @@ export default function Navbar() {
             <li key={link.href}>
               <a
                 href={link.href}
+                aria-current={active === link.href ? 'location' : undefined}
                 className={`relative rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-200 ${
                   active === link.href
                     ? 'text-indigo-600 dark:text-indigo-300'
@@ -99,7 +100,7 @@ export default function Navbar() {
 
           <a
             href="#contact"
-            className="hidden rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-400 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-indigo-500/30 sm:inline-flex"
+            className="hidden min-h-11 items-center rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 sm:inline-flex"
           >
             {t.nav.hireMe}
           </a>
@@ -129,6 +130,7 @@ export default function Navbar() {
               <a
                 href={link.href}
                 onClick={handleNavClick}
+                aria-current={active === link.href ? 'location' : undefined}
                 className={`block rounded-lg px-3 py-3 text-sm font-medium transition-colors ${
                   active === link.href
                     ? 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-300'
