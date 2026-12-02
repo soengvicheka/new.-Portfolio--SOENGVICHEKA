@@ -61,59 +61,68 @@ export default function About() {
             </>
           }
           description={t.about.description}
+          align="left"
         />
 
-        <div className="mt-14 grid items-start gap-10 lg:grid-cols-5">
+        <div className="mt-10 grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Biography */}
-          <div className="lg:col-span-3">
+          <div className="space-y-6 lg:col-span-7">
             <Reveal>
-              <p className="text-lg leading-relaxed text-slate-700 dark:text-slate-300">
-                {t.about.shortBio}
-              </p>
+              <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-slate-900 sm:p-8">
+                <div className="flex items-start gap-4">
+                  <span className="mt-1 h-10 w-1 shrink-0 rounded-full bg-indigo-500" aria-hidden="true" />
+                  <div className="min-w-0">
+                    <p className="text-lg leading-8 text-slate-700 dark:text-slate-300 sm:text-xl">
+                      {t.about.shortBio}
+                    </p>
 
-              <div
-                className={`grid transition-all duration-500 ease-in-out ${
-                  expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-                }`}
-              >
-                <div className="overflow-hidden">
-                  <div className="space-y-4 pt-4 text-base leading-relaxed text-slate-600 dark:text-slate-400">
-                    {t.about.extendedBio.map((paragraph) => (
-                      <p key={paragraph.slice(0, 24)}>{paragraph}</p>
-                    ))}
+                    <div
+                      id="about-extended"
+                      className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                        expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="space-y-4 pt-4 text-sm leading-7 text-slate-600 dark:text-slate-400 sm:text-base">
+                          {t.about.extendedBio.map((paragraph) => (
+                            <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setExpanded((value) => !value)}
+                      aria-expanded={expanded}
+                      aria-controls="about-extended"
+                      className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+                    >
+                      {expanded ? t.about.less : t.about.more}
+                      <Icon
+                        name="chevron-right"
+                        className={`h-4 w-4 transition-transform duration-200 ${expanded ? 'rotate-90' : ''}`}
+                      />
+                    </button>
                   </div>
                 </div>
               </div>
-
-              <button
-                type="button"
-                onClick={() => setExpanded((v) => !v)}
-                aria-expanded={expanded}
-                className="group mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-400 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
-              >
-                {expanded ? t.about.less : t.about.more}
-                <Icon
-                  name="chevron-right"
-                  className={`h-4 w-4 transition-transform duration-300 ${expanded ? 'rotate-90' : 'group-hover:translate-x-0.5'}`}
-                />
-              </button>
             </Reveal>
 
-            <Reveal delay={120} className="mt-10">
-              <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/80 p-6 dark:border-white/10 dark:bg-white/5">
-                <span
-                  className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400"
-                  aria-hidden="true"
-                />
-                <p className="font-display text-sm font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
-                  {t.about.bringTitle}
-                </p>
-                <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            <Reveal delay={100}>
+              <div className="rounded-3xl border border-slate-200 bg-slate-50 p-6 dark:border-white/10 dark:bg-white/[0.03] sm:p-8">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                    <Icon name="check" className="h-4 w-4" />
+                  </span>
+                  <p className="font-display text-sm font-bold text-slate-800 dark:text-slate-200">
+                    {t.about.bringTitle}
+                  </p>
+                </div>
+                <ul className="mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-2">
                   {t.about.bring.map((item) => (
-                    <li key={item} className="flex items-center gap-2.5 text-sm text-slate-700 dark:text-slate-300">
-                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-500 dark:text-emerald-400">
-                        <Icon name="check" className="h-3 w-3" />
-                      </span>
+                    <li key={item} className="flex items-start gap-2.5 text-sm leading-6 text-slate-700 dark:text-slate-300">
+                      <Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                       {item}
                     </li>
                   ))}
@@ -123,22 +132,15 @@ export default function About() {
           </div>
 
           {/* Profile card */}
-          <Reveal delay={150} className="lg:col-span-2">
-            <div className="group relative">
-              {/* Glow frame */}
-              <div
-                className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-indigo-500/25 via-transparent to-cyan-400/25 opacity-60 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
-                aria-hidden="true"
-              />
-
-              <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-900/5 dark:border-white/10 dark:bg-slate-900">
+          <Reveal delay={120} className="lg:col-span-5">
+            <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg shadow-slate-900/5 dark:border-white/10 dark:bg-slate-900">
                 {/* Header */}
                 <div className="relative">
                   <Avatar
                     src={profilePhoto}
                     alt={`${t.about.portraitOf} ${profile.name}`}
                     initials="VS"
-                    className="aspect-[16/10] w-full"
+                    className="aspect-[4/3] w-full"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/25 to-slate-950/20" />
 
@@ -312,7 +314,6 @@ export default function About() {
                     </p>
                   )}
                 </div>
-              </div>
             </div>
           </Reveal>
         </div>
