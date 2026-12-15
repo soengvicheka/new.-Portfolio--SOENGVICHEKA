@@ -69,7 +69,7 @@ export const navLinks = [
 export const socials = [
   { name: 'GitHub', url: 'https://github.com/vichekas', icon: 'github' },
   { name: 'LinkedIn', url: 'https://www.linkedin.com/in/soeng-vicheka/', icon: 'linkedin' },
-  { name: 'Telegram', url: 'https://t.me/vichh_s', icon: 'telegram' },
+  { name: 'Telegram', url: 'https://t.me/Vichekaa_s', icon: 'telegram' },
 ]
 
 

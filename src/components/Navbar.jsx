@@ -17,9 +17,12 @@ export default function Navbar() {
 
       const offset = 140
       let current = '#home'
-      for (const link of navLinks) {
-        const el = document.querySelector(link.href)
-        if (el && el.getBoundingClientRect().top <= offset) current = link.href
+      const sections = navLinks
+        .map((link) => ({ href: link.href, element: document.querySelector(link.href) }))
+        .filter((section) => section.element)
+        .sort((a, b) => a.element.getBoundingClientRect().top - b.element.getBoundingClientRect().top)
+      for (const section of sections) {
+        if (section.element.getBoundingClientRect().top <= offset) current = section.href
       }
       setActive(current)
     }
@@ -34,28 +37,28 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] transition-all duration-300 ${
+      className={`portfolio-header fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] transition-all duration-300 ${
         scrolled
           ? 'border-b border-slate-200/70 bg-white/80 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/80'
           : 'bg-transparent'
       }`}
     >
       <nav
-        className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
+        className="portfolio-nav mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
         aria-label={t.nav.mainNav}
       >
         {/* Logo */}
         <a href="#home" className="group flex items-center gap-2.5" onClick={handleNavClick}>
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-400 font-display text-sm font-bold text-white shadow-lg shadow-indigo-500/25 transition-transform duration-300 group-hover:scale-105">
+          <span className="brand-mark flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-400 font-display text-sm font-bold text-white shadow-lg shadow-indigo-500/25 transition-transform duration-300 group-hover:scale-105">
             VS
           </span>
-          <span className="hidden font-display text-lg font-bold tracking-tight text-slate-900 min-[420px]:inline dark:text-white">
+          <span className="brand-copy hidden font-display text-lg font-bold tracking-tight text-slate-900 min-[420px]:inline dark:text-white">
             SOENG Vicheka<span className="text-gradient">.DEV</span>
           </span>
         </a>
 
         {/* Desktop links */}
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="primary-nav hidden items-center gap-1 lg:flex">
           {navLinks.map((link) => (
             <li key={link.href}>
               <a
@@ -100,7 +103,7 @@ export default function Navbar() {
 
           <a
             href="#contact"
-            className="hidden min-h-11 items-center rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 sm:inline-flex"
+            className="nav-cta hidden min-h-11 items-center rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 sm:inline-flex"
           >
             {t.nav.hireMe}
           </a>

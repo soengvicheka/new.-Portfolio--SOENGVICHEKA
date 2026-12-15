@@ -41,7 +41,7 @@ export default function Hero() {
   })
 
   return (
-    <section id="home" className="relative scroll-mt-24 overflow-hidden pb-16 pt-[calc(7rem+env(safe-area-inset-top))] sm:pt-[calc(8rem+env(safe-area-inset-top))] lg:pb-24">
+    <section id="home" className="hero-section relative scroll-mt-24 overflow-hidden pb-16 pt-[calc(7rem+env(safe-area-inset-top))] sm:pt-[calc(8rem+env(safe-area-inset-top))] lg:pb-24">
       {/* Background decorations */}
       <div className="pointer-events-none absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_60%_60%_at_50%_40%,black,transparent)]" aria-hidden="true" />
       <div
@@ -53,9 +53,9 @@ export default function Hero() {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-2 lg:gap-10 lg:px-8">
+      <div className="hero-grid relative mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-2 lg:gap-10 lg:px-8">
         {/* ---- Left column ---- */}
-        <div>
+        <div className="hero-copy">
           <div className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
@@ -150,13 +150,13 @@ export default function Hero() {
         </div>
 
         {/* ---- Right column: profile image ---- */}
-        <div className="relative mx-auto w-full max-w-sm animate-fade-up md:max-w-md" style={{ animationDelay: '250ms' }}>
+        <div className="hero-visual relative mx-auto w-full max-w-sm animate-fade-up md:max-w-md" style={{ animationDelay: '250ms' }}>
           <div
             className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-indigo-500/20 via-transparent to-cyan-400/20 blur-2xl"
             aria-hidden="true"
           />
-          <div className="relative rounded-[2rem] bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-400 p-[3px] shadow-2xl shadow-indigo-500/20">
-            <div className="relative rounded-[1.85rem] bg-white p-2 dark:bg-slate-900">
+          <div className="hero-portrait-frame relative rounded-[2rem] bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-400 p-[3px] shadow-2xl shadow-indigo-500/20">
+            <div className="hero-portrait-inner relative rounded-[1.85rem] bg-white p-2 dark:bg-slate-900">
               <Avatar
                 src={profilePhoto}
                 alt={`${t.hero.portraitOf} ${profile.name}`}
@@ -230,7 +230,7 @@ export default function Hero() {
             {roleChips.map((chip) => (
               <span
                 key={chip.label}
-                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-lg backdrop-blur transition-transform duration-300 hover:-translate-y-0.5 dark:border-white/10 dark:bg-slate-900/90 dark:text-slate-200"
+                className="glass-chip inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-lg backdrop-blur transition-transform duration-300 hover:-translate-y-0.5 dark:border-white/10 dark:bg-slate-900/90 dark:text-slate-200"
               >
                 <Icon name={chip.icon} className={`h-3.5 w-3.5 ${chip.color}`} />
                 {chip.label}

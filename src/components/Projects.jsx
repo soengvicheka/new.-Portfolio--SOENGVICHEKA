@@ -71,9 +71,9 @@ export default function Projects() {
             const typeStyle = PROJECT_TYPE_STYLES[project.type] ?? DEFAULT_PROJECT_TYPE_STYLE
             return (
             <Reveal key={project.title} delay={(index % 3) * 90}>
-              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-indigo-400/40 hover:shadow-xl hover:shadow-slate-900/5 dark:border-white/10 dark:bg-slate-900">
+              <article className="case-study-card glass-panel group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-indigo-400/40 hover:shadow-xl hover:shadow-slate-900/5 dark:border-white/10 dark:bg-slate-900">
                 {/* Image */}
-                <div className="relative aspect-[16/10] overflow-hidden bg-slate-100 dark:bg-slate-800">
+                <div className="case-study-image relative aspect-[16/10] overflow-hidden bg-slate-100 dark:bg-slate-800">
                   <img
                     src={project.image}
                     alt={`${t.projects.screenshotOf} ${project.title}`}

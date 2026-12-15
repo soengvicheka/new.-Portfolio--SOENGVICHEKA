@@ -68,7 +68,7 @@ export default function About() {
           {/* Biography */}
           <div className="space-y-6 lg:col-span-7">
             <Reveal>
-              <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-slate-900 sm:p-8">
+              <div className="glass-panel rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-slate-900 sm:p-8">
                 <div className="flex items-start gap-4">
                   <span className="mt-1 h-10 w-1 shrink-0 rounded-full bg-indigo-500" aria-hidden="true" />
                   <div className="min-w-0">
@@ -110,7 +110,7 @@ export default function About() {
             </Reveal>
 
             <Reveal delay={100}>
-              <div className="rounded-3xl border border-slate-200 bg-slate-50 p-6 dark:border-white/10 dark:bg-white/[0.03] sm:p-8">
+              <div className="glass-panel rounded-3xl border border-slate-200 bg-slate-50 p-6 dark:border-white/10 dark:bg-white/[0.03] sm:p-8">
                 <div className="flex items-center gap-3">
                   <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
                     <Icon name="check" className="h-4 w-4" />
@@ -133,7 +133,7 @@ export default function About() {
 
           {/* Profile card */}
           <Reveal delay={120} className="lg:col-span-5">
-            <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg shadow-slate-900/5 dark:border-white/10 dark:bg-slate-900">
+            <div className="profile-card glass-panel overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg shadow-slate-900/5 dark:border-white/10 dark:bg-slate-900">
                 {/* Header */}
                 <div className="relative">
                   <Avatar

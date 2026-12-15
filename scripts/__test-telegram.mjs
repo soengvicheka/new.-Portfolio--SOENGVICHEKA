@@ -1,15 +1,16 @@
-// TEMPORARY diagnostic script — loads .env values, invokes api/send-telegram.js
-// handler locally with a mock req/res, and reports the outcome WITHOUT printing secrets.
+// Sends a real diagnostic message through the Telegram relay. Never prints secrets.
 import fs from 'node:fs'
 
 const env = {}
-for (const line of fs.readFileSync('.env', 'utf8').split('\n')) {
-  const m = line.match(/^\s*(?:export\s+)?([A-Za-z0-9_]+)=(.*)$/)
-  if (m) env[m[1]] = m[2].trim().replace(/^["']|["']$/g, '')
+if (fs.existsSync('.env')) {
+  for (const line of fs.readFileSync('.env', 'utf8').split('\n')) {
+    const m = line.match(/^\s*(?:export\s+)?([A-Za-z0-9_]+)=(.*)$/)
+    if (m) env[m[1]] = m[2].trim().replace(/^["']|["']$/g, '')
+  }
 }
 
-process.env.TELEGRAM_BOT_TOKEN = env.VITE_TELEGRAM_BOT_TOKEN || ''
-process.env.TELEGRAM_CHAT_ID = env.VITE_TELEGRAM_CHAT_ID || ''
+process.env.TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || env.TELEGRAM_BOT_TOKEN || ''
+process.env.TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID || env.TELEGRAM_CHAT_ID || ''
 
 console.log('token present locally:', process.env.TELEGRAM_BOT_TOKEN.length > 0)
 console.log('chat id present locally:', process.env.TELEGRAM_CHAT_ID.length > 0)

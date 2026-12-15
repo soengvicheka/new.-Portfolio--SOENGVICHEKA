@@ -30,7 +30,7 @@ export default function Experience() {
         <div className="mx-auto mt-14 grid max-w-5xl gap-6 lg:grid-cols-2">
           {workExperience.map((item) => (
             <Reveal key={item.company} className="lg:col-span-2">
-              <article className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-slate-900 sm:p-8 lg:p-10">
+              <article className="glass-panel rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-slate-900 sm:p-8 lg:p-10">
                 <header className="flex flex-col justify-between gap-5 sm:flex-row sm:items-start">
                   <div className="flex items-start gap-4">
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">
@@ -126,7 +126,7 @@ export default function Experience() {
           ))}
 
           <Reveal>
-            <article className="h-full rounded-3xl border border-slate-200 bg-white p-7 shadow-sm dark:border-white/10 dark:bg-slate-900 sm:p-8">
+            <article className="glass-panel h-full rounded-3xl border border-slate-200 bg-white p-7 shadow-sm dark:border-white/10 dark:bg-slate-900 sm:p-8">
               <div className="flex items-center gap-3">
                 <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">
                   <Icon name="graduation" className="h-5 w-5" />
@@ -156,7 +156,7 @@ export default function Experience() {
           </Reveal>
 
           <Reveal delay={100}>
-            <article className="h-full rounded-3xl border border-slate-200 bg-white p-7 shadow-sm dark:border-white/10 dark:bg-slate-900 sm:p-8">
+            <article className="glass-panel h-full rounded-3xl border border-slate-200 bg-white p-7 shadow-sm dark:border-white/10 dark:bg-slate-900 sm:p-8">
               <div className="flex items-center gap-3">
                 <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-cyan-500/10 text-cyan-700 dark:text-cyan-300">
                   <Icon name="code" className="h-5 w-5" />

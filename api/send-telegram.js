@@ -4,7 +4,7 @@
 //
 // Setup (Vercel → Settings → Environment Variables, then REDEPLOY):
 //   TELEGRAM_BOT_TOKEN = <your bot token from @BotFather>
-//   TELEGRAM_CHAT_ID   = <your personal chat ID, or a group ID the bot is in>
+//   TELEGRAM_CHAT_ID   = <numeric personal chat ID, or a group ID the bot is in>
 //
 // The chat ID must NOT be the bot ID — a bot cannot message itself.
 // ---------------------------------------------------------------------------
@@ -26,7 +26,7 @@ export default async function handler(req, res) {
       ok: false,
       code: 'NOT_CONFIGURED',
       error:
-        'Telegram is not configured on this deployment. Add TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in Vercel → Settings → Environment Variables, then redeploy.',
+        'Telegram is not configured. Set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in the server environment, then restart or redeploy.',
     })
   }
 
@@ -54,6 +54,14 @@ export default async function handler(req, res) {
 
     if (!data.ok) {
       const description = String(data.description || 'Telegram send failed.').toLowerCase()
+      if (description.includes('chat not found')) {
+        return res.status(502).json({
+          ok: false,
+          code: 'CHAT_NOT_FOUND',
+          error:
+            'Telegram could not find this chat. For a private account, start the bot and set TELEGRAM_CHAT_ID to your numeric chat ID; a username such as @Vichekaa_s is not a private chat ID.',
+        })
+      }
       if (description.includes('unauthorized')) {
         return res.status(502).json({
           ok: false,
@@ -73,6 +81,10 @@ export default async function handler(req, res) {
 
     return res.status(200).json({ ok: true })
   } catch (err) {
-    return res.status(502).json({ ok: false, code: 'UPSTREAM_ERROR', error: err.message || 'Unable to reach Telegram.' })
+    return res.status(502).json({
+      ok: false,
+      code: 'UPSTREAM_ERROR',
+      error: 'Unable to reach Telegram. Check the server connection and try again.',
+    })
   }
 }

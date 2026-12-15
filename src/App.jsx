@@ -25,15 +25,15 @@ export default function App() {
     <LanguageProvider>
       <ProfilePhotoProvider>
         <ProfileCvProvider>
-          <div className="min-h-screen">
+          <div className="portfolio-site min-h-screen">
             <Navbar />
             <main>
               <Hero />
+              <Projects />
+              <Skills />
+              <Process />
               <About />
               <Experience />
-              <Skills />
-              <Projects />
-              <Process />
               <Contact />
             </main>
             <Footer />
