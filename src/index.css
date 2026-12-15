@@ -415,8 +415,7 @@ body {
   font-weight: 400;
 }
 
-.hero-copy a[href="#projects"],
-.portfolio-site .contact-form button {
+.hero-copy a[href="#projects"] {
   border-radius: 999px;
   background: linear-gradient(110deg, #f9a8d4, #ec4899);
   color: #250c22;
@@ -634,7 +633,7 @@ body {
 
 .contact-panel {
   display: grid;
-  grid-template-columns: minmax(190px, 0.8fr) minmax(250px, 1fr) minmax(300px, 1.25fr);
+  grid-template-columns: minmax(190px, 0.8fr) minmax(0, 1.2fr);
   gap: clamp(1.5rem, 4vw, 3.5rem);
   align-items: center;
   overflow: hidden;
@@ -755,92 +754,6 @@ body {
   transform: translateY(-2px);
 }
 
-.contact-form {
-  display: grid;
-  gap: 0.95rem;
-  min-width: 0;
-}
-
-.contact-fields-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.65rem;
-}
-
-.contact-form label {
-  display: grid;
-  gap: 0.4rem;
-  min-width: 0;
-  color: #c9b9d3;
-  font-size: 0.7rem;
-}
-
-.contact-form input,
-.contact-form textarea {
-  width: 100%;
-  border: 1px solid rgba(213, 171, 240, 0.17);
-  border-radius: 0.65rem;
-  background: rgba(13, 7, 20, 0.32);
-  padding: 0.7rem 0.8rem;
-  color: #fff;
-  font: inherit;
-  font-size: 0.85rem;
-  transition: border-color 180ms ease, box-shadow 180ms ease;
-}
-
-.contact-form textarea {
-  min-height: 8.5rem;
-  resize: vertical;
-}
-
-.contact-form input:focus,
-.contact-form textarea:focus {
-  border-color: rgba(244, 114, 182, 0.8);
-  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.13);
-  outline: none;
-}
-
-.contact-form button {
-  display: inline-flex;
-  min-height: 2.9rem;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  justify-self: start;
-  padding: 0.7rem 1.25rem;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  transition: transform 180ms ease, box-shadow 180ms ease;
-}
-
-.contact-form button:hover:not(:disabled) {
-  box-shadow: 0 10px 30px rgba(236, 72, 153, 0.35);
-  transform: translateY(-2px);
-}
-
-.contact-form button:disabled {
-  cursor: wait;
-  opacity: 0.7;
-}
-
-.contact-feedback {
-  border-radius: 0.6rem;
-  padding: 0.65rem 0.75rem;
-  font-size: 0.8rem;
-}
-
-.contact-feedback.success {
-  background: rgba(52, 211, 153, 0.1);
-  color: #8ce2bf;
-}
-
-.contact-feedback.error {
-  background: rgba(251, 113, 133, 0.1);
-  color: #ffabb8;
-}
-
 .portfolio-site footer {
   border-color: rgba(214, 173, 246, 0.13);
   background: rgba(12, 6, 18, 0.72);
@@ -872,9 +785,6 @@ body {
     grid-template-columns: minmax(190px, 0.8fr) minmax(250px, 1.2fr);
   }
 
-  .contact-form {
-    grid-column: 2;
-  }
 }
 
 @media (max-width: 767px) {
@@ -948,9 +858,6 @@ body {
     max-height: 19rem;
   }
 
-  .contact-form {
-    grid-column: auto;
-  }
 }
 
 @media (max-width: 420px) {
@@ -961,10 +868,6 @@ body {
   .brand-copy {
     font-size: 0.7rem;
     letter-spacing: 0.2em;
-  }
-
-  .contact-fields-row {
-    grid-template-columns: 1fr;
   }
 
   .hero-visual > .absolute.animate-float,
@@ -1072,17 +975,56 @@ html:not(.dark) .process-step-icon {
   background: #fffafd;
 }
 
-html:not(.dark) .contact-form label {
-  color: #574660;
-}
-
-html:not(.dark) .contact-form input,
-html:not(.dark) .contact-form textarea {
-  border-color: rgba(130, 89, 153, 0.23);
-  background: rgba(255, 255, 255, 0.72);
-  color: #281a31;
-}
-
 html:not(.dark) .portfolio-site footer {
   background: rgba(244, 237, 248, 0.88);
+}
+
+html:not(.dark) .portfolio-site .section-eyebrow {
+  border-color: rgba(163, 38, 101, 0.2);
+  background: rgba(210, 77, 146, 0.08);
+  color: #962354;
+}
+
+html:not(.dark) .portfolio-site .section-title em,
+html:not(.dark) .portfolio-site .section-title .text-gradient,
+html:not(.dark) .portfolio-site .hero-copy h1 .text-gradient {
+  color: #a32668;
+}
+
+html:not(.dark) .portfolio-site .text-indigo-600,
+html:not(.dark) .portfolio-site .dark\:text-indigo-300,
+html:not(.dark) .portfolio-site .text-indigo-500 {
+  color: #a32668;
+}
+
+html:not(.dark) .brand-mark {
+  color: #a32668;
+}
+
+html:not(.dark) .portfolio-site .nav-cta {
+  color: #9c245f;
+}
+
+html:not(.dark) .portfolio-site .hero-copy > div:first-child {
+  border-color: rgba(163, 38, 101, 0.2);
+  background: rgba(210, 77, 146, 0.08);
+  color: #962354;
+}
+
+html:not(.dark) .portfolio-site .hero-copy a[href="#contact"],
+html:not(.dark) .portfolio-site .hero-copy a[href="#projects"] ~ a,
+html:not(.dark) .portfolio-site .case-study-card a,
+html:not(.dark) .portfolio-site .contact-copy a,
+html:not(.dark) .contact-socials a {
+  color: #9c245f;
+}
+
+html:not(.dark) .portfolio-site .case-study-card a.bg-indigo-600 {
+  color: #2a1025;
+}
+
+html:not(.dark) .portfolio-site .process-step-number,
+html:not(.dark) .portfolio-site .process-step-icon,
+html:not(.dark) .contact-details svg {
+  color: #a32668;
 }

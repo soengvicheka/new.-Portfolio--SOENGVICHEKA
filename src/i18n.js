@@ -243,16 +243,6 @@ export const translations = {
         "Have a project in mind or just want to say hi? My inbox is always open — I'll get back to you within 24 hours.",
       orSocial: 'Or find me on social media',
       createTogether: "Let's create together",
-      form: {
-        name: 'Your name',
-        email: 'Your email',
-        message: 'Tell me about your project',
-        send: 'Send message',
-        sending: 'Sending...',
-        success: 'Thanks for reaching out. Your message has been sent.',
-        error: 'Your message could not be sent. Please try again or email me directly.',
-        validation: 'Please enter your name, a valid email address, and a message of at least 10 characters.',
-      },
     },
     footer: {
       tagline:
@@ -507,16 +497,6 @@ export const translations = {
         'មានគម្រោងក្នុងចិត្ត ឬគ្រាន់តែចង់និយាយជំរាបសួរ? ប្រអប់សាររបស់ខ្ញុំតែងតែបើក — ខ្ញុំនឹងឆ្លើយតបអ្នកក្នុងរយៈពេល 24 ម៉ោង។',
       orSocial: 'ឬស្វែងរកខ្ញុំតាមបណ្តាញសង្គម',
       createTogether: 'តោះបង្កើតជាមួយគ្នា',
-      form: {
-        name: 'ឈ្មោះរបស់អ្នក',
-        email: 'អ៊ីមែលរបស់អ្នក',
-        message: 'ប្រាប់ខ្ញុំអំពីគម្រោងរបស់អ្នក',
-        send: 'ផ្ញើសារ',
-        sending: 'កំពុងផ្ញើ...',
-        success: 'អរគុណសម្រាប់ការទាក់ទងមក។ សាររបស់អ្នកត្រូវបានផ្ញើហើយ។',
-        error: 'មិនអាចផ្ញើសាររបស់អ្នកបានទេ។ សូមព្យាយាមម្តងទៀត ឬផ្ញើអ៊ីមែលមកខ្ញុំដោយផ្ទាល់។',
-        validation: 'សូមបញ្ចូលឈ្មោះ អាសយដ្ឋានអ៊ីមែលត្រឹមត្រូវ និងសារដែលមានយ៉ាងតិច ១០ តួអក្សរ។',
-      },
     },
     footer: {
       tagline:

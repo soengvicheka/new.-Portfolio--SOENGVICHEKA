@@ -1,8 +1,6 @@
-import { useState } from 'react'
 import { LanguageProvider } from './hooks/useLanguage'
 import { ProfilePhotoProvider } from './hooks/useProfilePhoto'
 import { ProfileCvProvider } from './hooks/useProfileCv'
-import Welcome from './components/Welcome'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -15,12 +13,6 @@ import Footer from './components/Footer'
 import BackToTop from './components/BackToTop'
 
 export default function App() {
-  const [entered, setEntered] = useState(false)
-
-  if (!entered) {
-    return <Welcome onEnter={() => setEntered(true)} />
-  }
-
   return (
     <LanguageProvider>
       <ProfilePhotoProvider>
